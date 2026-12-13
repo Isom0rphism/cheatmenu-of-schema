@@ -2,14 +2,15 @@
 
 面向 **PortableLethe / OpenLethe** 私服的 Schemacraft（图式构筑 / Limtochess）作弊菜单与调试工具。
 
-本仓库只包含 **Schemacraft + 作弊菜单** 相关内容：
+本仓库包含 **Schemacraft + 作弊菜单**，以及独立的 **MD / MdPanel** 和 **Gacha** 目录：
 
 - BepInEx 客户端插件 `LimtoCheatMenu`
 - 客户端 E.G.O 饰品修复 `LimtoGiftFix`
 - 服务端 Schemacraft 引擎插件 `limto-schemacraft`
 - 预构建的 cheat-only Release 包
+- 独立的 `MD/` 与 `Gacha/` 内容
 
-**不包含** MdPanel、MdPanelAdapter、MD 静态表、Gacha/抽卡等内容。
+MD / MdPanel / 镜牢静态表统一放在 [`MD/`](MD/)；抽卡修复源码和抓包工具放在 [`Gacha/`](Gacha/)。
 
 ## 上游仓库
 
@@ -27,7 +28,7 @@
 - 取消 Schemacraft 手动配队限制
 - 全卡包随机 / 点亮全图 / 禁用苦难 / 禁用图式歪曲
 - 调试配队：罪人、人格、EGO 列表写入当前 run
-- E.G.O 饰品目录与当前持有管理
+- E.G.O 饰品目录与当前持有管理（729 条；中文名优先；按关键词/tier 筛选）
 - 中英文切换
 - F8 打开/关闭作弊菜单
 
@@ -46,7 +47,7 @@
 2. 备份游戏目录；
 3. 下载：
 
-   [`release/LimtoCheatMenu-v1.1.4-PortableLethe.zip`](release/LimtoCheatMenu-v1.1.4-PortableLethe.zip)
+   [`release/LimtoCheatMenu-v1.1.5-PortableLethe.zip`](release/LimtoCheatMenu-v1.1.5-PortableLethe.zip)
 
 4. 解压到游戏根目录（与 `LimbusCompany.exe`、`BepInEx` 同级）；
 5. 运行包内：
@@ -91,6 +92,19 @@ AutoShow = false
 ```
 
 服务端插件通过 `PortableLethe/server/plugins/limto-schemacraft` 加载；装好后需要重启服务端。
+
+## MD / MdPanel
+
+MdPanel、MdPanelAdapter、MdThemeNames 和镜牢事件/商店静态表都在 [`MD/`](MD/)。
+安装：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\MD\install-md.ps1
+```
+
+## Gacha
+
+抽卡修复源码、抓包/解密工具和说明在 [`Gacha/`](Gacha/)；不是本次 cheat-only Release 的组成部分。
 
 ## 使用
 
@@ -141,12 +155,23 @@ server/
   tests/                服务端测试
   tools/                构建与验证工具
 release/
-  LimtoCheatMenu-v1.1.4-PortableLethe.zip
+  LimtoCheatMenu-v1.1.5-PortableLethe.zip
+MD/
+  BepInEx/                  MdPanel 客户端
+  PortableLethe/            MdPanelAdapter / 镜牢静态表
+  docs/                     镜牢与 MdPanel 文档
+  src/                      MdPanelAdapter / MdThemeNames 源码
+  tools/                    静态表同步
+  install-md.ps1            单独安装 MdPanel
+Gacha/
+  src/Gacha.cs              抽卡修复源码
+  docs/                     抽卡实现与官服抓包分析
+  tools/                    抓包/提取/解密工具
 ```
 
 ## 版本
 
-当前 Release：`v1.1.4`。  
+当前 Release：`v1.1.5`（不发布到 GitHub Release；完整自用包也在本地）。  
 源码版本号以 `client/LimtoCheatMenu/CheatMenu.csproj` 为准。
 
 ## 免责声明

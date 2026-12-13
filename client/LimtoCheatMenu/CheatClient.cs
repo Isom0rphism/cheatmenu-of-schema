@@ -214,6 +214,7 @@ internal static class CheatClient
     {
         public int id { get; set; }
         public string name { get; set; }
+        public string nameCn { get; set; }
         public int tier { get; set; }
         public string keyword { get; set; }
         public int price { get; set; }

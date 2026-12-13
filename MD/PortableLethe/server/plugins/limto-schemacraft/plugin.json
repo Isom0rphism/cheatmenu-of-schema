@@ -1,0 +1,7 @@
+{
+  "id": "limto-schemacraft",
+  "version": "1.1.0",
+  "entry": "OpenLethe.LimtoSchemaCraft.dll",
+  "enabled": true,
+  "description": "SchemaCraft (Limtochess) mode for PortableLethe/OpenLethe, with cheat control plane (/_cheat): unlock manual team, fully random packs, full vision, disable hardship, disable distortion."
+}

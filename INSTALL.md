@@ -52,3 +52,8 @@ PortableLethe/server/plugins/limto-schemacraft/*
 ```
 
 不要删除 `PortableLethe/server/data/limto/` 下的调试状态。
+
+## 4. MD / MdPanel 与 Gacha
+
+- MD / MdPanel 内容在仓库 `MD/`，使用 `MD/install-md.ps1` 单独安装。
+- Gacha 修复源码/工具在仓库 `Gacha/`；不是本 cheat-only Release 的一部分。

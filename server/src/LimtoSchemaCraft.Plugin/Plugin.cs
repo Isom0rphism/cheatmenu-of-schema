@@ -1,4 +1,4 @@
-﻿#if HAVE_HOST
+#if HAVE_HOST
 using LimtoSchemaCraft.Game;
 using LimtoSchemaCraft.Store;
 using LimtoSchemaCraft.Static;
@@ -195,6 +195,23 @@ public sealed class LimtoSchemaCraftPlugin : IPlugin
                 catch { }
             }
 
+            // 本地化里已经出现、但当前 static 表尚未落盘的最新人格（例如 Heishou Meursault）。
+            // 先让调试目录可见；真正写入 run 仍由 _probe/roster 处理。
+            foreach (var kv in pNames)
+            {
+                if (kv.Key < 10000 || kv.Key >= 20000 || !seenPersonality.Add(kv.Key)) continue;
+                var cid = (kv.Key / 100) % 100;
+                if (cid < 1 || cid > 12) continue;
+                personalities.Add(new
+                {
+                    id = kv.Key,
+                    characterId = cid,
+                    name = kv.Value,
+                    rank = 0,
+                    season = 0,
+                });
+            }
+
             var egos = new List<object>();
             var seenEgo = new HashSet<int>();
             foreach (var f in Directory.GetFiles(dataDir, "ego-*.json"))
@@ -222,6 +239,21 @@ public sealed class LimtoSchemaCraftPlugin : IPlugin
                 }
                 catch { }
             }
+            // 本地化里已出现、但 static ego 表尚未落盘的最新 EGO（例如 20811 Tarnished Blood Ishmael）。
+            foreach (var kv in eNames)
+            {
+                if (kv.Key < 20000 || kv.Key >= 30000 || !seenEgo.Add(kv.Key)) continue;
+                var cid = (kv.Key / 100) % 100;
+                if (cid < 1 || cid > 12) continue;
+                egos.Add(new
+                {
+                    id = kv.Key,
+                    characterId = cid,
+                    name = kv.Value,
+                    grade = "?",
+                });
+            }
+
             egos = egos.OrderBy(x => ((dynamic)x).id).ToList();
 
             return Results.Json(new { personalities, egos });

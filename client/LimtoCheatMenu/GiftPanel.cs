@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -22,6 +22,8 @@ internal sealed class GiftPanel
     private int _maxGifts = 4;
     private int _appliedMax = -1;
     private int _tierFilter; // 0=All, 1..5
+    private string _keywordFilter = "";
+    private bool _zh;
     private bool _catalogLoading;
     private bool _catalogLoaded;
     private bool _catalogFailed;
@@ -37,6 +39,7 @@ internal sealed class GiftPanel
     internal void Draw(string baseUrl, bool zh)
     {
         _baseUrl = baseUrl;
+        _zh = zh;
         EnsureCatalog(zh);
         EnsureHeld(zh);
 
@@ -65,7 +68,7 @@ internal sealed class GiftPanel
         foreach (var g in _held.ToList())
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label(GiftName(g.giftId) + "  #" + g.giftId, GUILayout.ExpandWidth(true));
+            GUILayout.Label(GiftName(g.giftId, zh) + "  #" + g.giftId, GUILayout.ExpandWidth(true));
             if (GUILayout.Button(zh ? "移除" : "Remove", GUILayout.Width(64f)))
                 Remove(g.giftId, zh);
             GUILayout.EndHorizontal();
@@ -88,8 +91,20 @@ internal sealed class GiftPanel
             ? (zh ? "稀有度：全部" : "Tier: All")
             : (zh ? "稀有度：T" : "Tier: T") + _tierFilter);
 
+        var keywords = _catalog.Select(x => KeywordKey(x.keyword)).Distinct()
+            .OrderBy(x => x == "None" ? 1 : 0).ThenBy(x => x).ToList();
+        if (!string.IsNullOrEmpty(_keywordFilter) && !keywords.Contains(_keywordFilter))
+            _keywordFilter = "";
+        var kwLabels = new List<string> { zh ? "全部关键词" : "All keywords" };
+        kwLabels.AddRange(keywords.Select(k => KeywordLabel(k, zh)));
+        var kwIndex = string.IsNullOrEmpty(_keywordFilter) ? 0 : keywords.IndexOf(_keywordFilter) + 1;
+        var newKwIndex = GUILayout.SelectionGrid(kwIndex, kwLabels.ToArray(), 4);
+        if (newKwIndex != kwIndex)
+            _keywordFilter = newKwIndex <= 0 ? "" : keywords[newKwIndex - 1];
+
         var list = _catalog
             .Where(x => _tierFilter == 0 || x.tier == _tierFilter)
+            .Where(x => string.IsNullOrEmpty(_keywordFilter) || KeywordKey(x.keyword) == _keywordFilter)
             .OrderBy(x => x.tier)
             .ThenBy(x => x.id)
             .ToList();
@@ -124,18 +139,54 @@ internal sealed class GiftPanel
             GUILayout.Label(_status);
     }
 
-    private static string GiftLine(CheatClient.GiftInfo g)
+    private string GiftLine(CheatClient.GiftInfo g)
     {
-        var kw = string.IsNullOrWhiteSpace(g.keyword) || g.keyword.Equals("None", StringComparison.OrdinalIgnoreCase)
-            ? "Keywordless"
-            : g.keyword;
-        return $"{g.name} [T{g.tier}] [#{g.id}] [{kw}]";
+        var kw = KeywordLabel(KeywordKey(g.keyword), _zh);
+        var name = _zh && !string.IsNullOrWhiteSpace(g.nameCn)
+            ? g.nameCn + " / " + g.name
+            : g.name;
+        return $"{name} [T{g.tier}] [#{g.id}] [{kw}]";
     }
 
-    private string GiftName(int id)
+    private string GiftName(int id, bool zh)
     {
         var g = _catalog.FirstOrDefault(x => x.id == id);
-        return g is null || string.IsNullOrWhiteSpace(g.name) ? ("#" + id) : g.name;
+        if (g is null) return "#" + id;
+        if (zh && !string.IsNullOrWhiteSpace(g.nameCn)) return g.nameCn;
+        return string.IsNullOrWhiteSpace(g.name) ? ("#" + id) : g.name;
+    }
+
+    private static string KeywordKey(string kw)
+    {
+        if (string.IsNullOrWhiteSpace(kw) || kw.Equals("None", StringComparison.OrdinalIgnoreCase))
+            return "None";
+        return kw.Trim();
+    }
+
+    private static string KeywordLabel(string kw, bool zh)
+    {
+        if (!zh) return kw == "None" ? "Keywordless" : kw;
+        switch (kw.ToLowerInvariant())
+        {
+            case "none": return "无关键词";
+            case "burn": return "烧伤";
+            case "bleed": return "流血";
+            case "tremor": return "震颤";
+            case "rupture": return "破裂";
+            case "sinking": return "沉沦";
+            case "poise": return "呼吸法";
+            case "charge": return "充能";
+            case "slash": return "斩击";
+            case "pierce": return "突刺";
+            case "blunt": return "打击";
+            case "combustion": return "燃烧";
+            case "laceration": return "撕裂";
+            case "breath": return "呼吸";
+            case "vibration": return "震动";
+            case "penetrate": return "穿刺";
+            case "burst": return "爆发";
+            default: return kw;
+        }
     }
 
     private void EnsureCatalog(bool zh)

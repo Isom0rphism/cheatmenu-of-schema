@@ -15,6 +15,7 @@ internal static class GiftCatalogProbe
     {
         public long id;
         public string name = "";
+        public string nameCn = "";
         public int tier;
         public string keyword = "None";
         public long price;
@@ -54,10 +55,12 @@ internal static class GiftCatalogProbe
                                 && int.TryParse(s.AsSpan(5), out var t)) { tier = t; break; }
                         }
 
+                    var enName = names.TryGetValue(id, out var n) ? n : ("#" + id);
                     rows[id] = new GiftDto
                     {
                         id = id,
-                        name = names.TryGetValue(id, out var n) ? n : ("#" + id),
+                        name = enName,
+                        nameCn = ZhGiftNames.For((int)id, enName),
                         tier = tier,
                         keyword = row.TryGetProperty("keyword", out var kw) && kw.GetString() is { Length: > 0 } k
                             ? k : "None",
@@ -66,6 +69,21 @@ internal static class GiftCatalogProbe
                 }
             }
             catch { }
+        }
+
+        // Localization can contain gifts whose static gift-table row has not shipped yet
+        // (e.g. 9303-9313 / 9821 / 9825). Keep them selectable instead of hiding them.
+        foreach (var kv in names)
+        {
+            if (rows.ContainsKey(kv.Key) || kv.Key < 9000) continue;
+            rows[kv.Key] = new GiftDto
+            {
+                id = kv.Key,
+                name = kv.Value,
+                nameCn = ZhGiftNames.For((int)kv.Key, kv.Value),
+                tier = 0,
+                keyword = "None",
+            };
         }
 
         return rows.Values.OrderBy(x => x.id).ToList();

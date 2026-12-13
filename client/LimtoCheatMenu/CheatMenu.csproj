@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>LimtoCheatMenu</AssemblyName>
     <RootNamespace>LimtoCheatMenu</RootNamespace>
-    <Version>1.1.4</Version>
+    <Version>1.1.5</Version>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 

@@ -1,0 +1,7 @@
+{
+  "id": "mdpanel-adapter",
+  "version": "1.1.2",
+  "entry": "MdPanelAdapter.dll",
+  "enabled": true,
+  "description": "MdPanel (Mirror Dungeon console) adapter for PortableLethe: /dashboard/md/giftcatalog, /dashboard/md/packs, /dashboard/changelog."
+}
