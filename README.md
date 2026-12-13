@@ -185,4 +185,4 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 致谢
 
-见 [THANKS.md](THANKS.md)。
+见 [CREDITS.md](CREDITS.md)。
