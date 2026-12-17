@@ -8,9 +8,10 @@
 - 客户端 E.G.O 饰品修复 `LimtoGiftFix`
 - 服务端 Schemacraft 引擎插件 `limto-schemacraft`
 - 预构建的 cheat-only Release 包
+- Schemacraft 协同效果 mod `LimtoSevenSynergyV2`（Seven E1–E5，见 [`Synergy/`](Synergy/)）
 - 独立的 `MD/` 与 `Gacha/` 内容
 
-MD / MdPanel / 镜牢静态表统一放在 [`MD/`](MD/)；抽卡修复源码和抓包工具放在 [`Gacha/`](Gacha/)。
+MD / MdPanel / 镜牢静态表统一放在 [`MD/`](MD/)；抽卡修复源码和抓包工具放在 [`Gacha/`](Gacha/)；协同效果 mod 的源码、release DLL 与配置放在 [`Synergy/`](Synergy/)。
 
 ## 上游仓库
 
